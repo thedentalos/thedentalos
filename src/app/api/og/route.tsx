@@ -1,15 +1,17 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
+import { Mark } from "@/components/site/Mark";
 
 export const runtime = "edge";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  const title =
-    searchParams.get("title") ?? "Automated Growth for Dental Clinics";
-  const subtitle =
-    searchParams.get("subtitle") ??
-    "WhatsApp reminders, Google presence, and patient follow-ups — automated.";
+  const title = (searchParams.get("title") || "Dental marketing in Pakistan")
+    .replace(/ \| DentalOS$/, "")
+    .slice(0, 85);
+  const subtitle = (
+    searchParams.get("subtitle") || "Local search, clinic websites and WhatsApp appointment reminders."
+  ).slice(0, 180);
 
   return new ImageResponse(
     (
@@ -22,7 +24,7 @@ export async function GET(request: NextRequest) {
           justifyContent: "center",
           alignItems: "flex-start",
           padding: "80px",
-          background: "linear-gradient(135deg, #0C3B4C 0%, #1A5F7A 100%)",
+          background: "#3046ed",
           fontFamily: "system-ui, sans-serif",
         }}
       >
@@ -35,17 +37,7 @@ export async function GET(request: NextRequest) {
             marginBottom: "40px",
           }}
         >
-          <div
-            style={{
-              width: "40px",
-              height: "40px",
-              borderRadius: "10px",
-              background: "#22A7B5",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          />
+          <Mark color="#ffffff" />
           <span
             style={{
               fontSize: "28px",
@@ -94,7 +86,7 @@ export async function GET(request: NextRequest) {
             left: 0,
             right: 0,
             height: "6px",
-            background: "#22A7B5",
+            background: "#dce2ff",
           }}
         />
       </div>
@@ -102,6 +94,6 @@ export async function GET(request: NextRequest) {
     {
       width: 1200,
       height: 630,
-    }
+    },
   );
 }

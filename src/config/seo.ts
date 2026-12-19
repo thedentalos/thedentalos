@@ -1,169 +1,90 @@
 import type { Metadata } from "next";
 import { siteConfig } from "./site";
+import { caseStudies } from "./case-studies";
+import { pricingPlans } from "./pricing";
 import type { FAQItem, BlogPost } from "@/types";
 
-function ogImage(title: string, subtitle?: string) {
-  const params = new URLSearchParams({ title });
-  if (subtitle) params.set("subtitle", subtitle);
-  return {
-    url: `/api/og?${params.toString()}`,
+export function pageMeta(path: string, title: string, description: string, date?: string): Metadata {
+  const url = new URL(path, siteConfig.url).href;
+  const image = {
+    url: `/api/og?${new URLSearchParams({ title, subtitle: description })}`,
     width: 1200,
     height: 630,
     alt: title,
   };
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      url,
+      title,
+      description,
+      siteName: siteConfig.name,
+      locale: "en_PK",
+      images: [image],
+      ...(date ? { type: "article" as const, publishedTime: date } : { type: "website" as const }),
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
 }
 
-const defaultOg = ogImage(
-  "Automated Growth for Dental Clinics in Pakistan",
-  "WhatsApp reminders, Google presence, and patient follow-ups — automated."
+export const homeMetadata = pageMeta(
+  "/",
+  "Dental Clinic Marketing & Automation in Pakistan | DentalOS",
+  "Grow your dental clinic in Pakistan with local SEO, social ads, a booking website and WhatsApp appointment reminders from DentalOS.",
 );
 
-// ---------------------------------------------------------------------------
-// Per-page metadata
-// ---------------------------------------------------------------------------
+export const pricingMetadata = pageMeta(
+  "/pricing",
+  "Dental Marketing Packages & Pricing in Pakistan",
+  "Compare DentalOS Essential, Growth and Premium plans from PKR 14,999 per month. See dental marketing costs, WhatsApp automation, individual services and audits.",
+);
 
-export const homeMetadata: Metadata = {
-  title: "Automated Growth for Dental Clinics in Pakistan",
-  description:
-    "Every empty chair costs you revenue. DentalOS automates WhatsApp reminders, Google presence, and patient follow-ups so your dental clinic stays fully booked.",
-  alternates: { canonical: "https://thedentalos.com" },
-  openGraph: {
-    title: "Automated Growth for Dental Clinics in Pakistan",
-    description:
-      "Every empty chair costs you revenue. WhatsApp reminders, Google presence, and patient follow-ups — automated for dental clinics in Pakistan.",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    type: "website",
-    images: [defaultOg],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Automated Growth for Dental Clinics in Pakistan",
-    description:
-      "Every empty chair costs you revenue. WhatsApp reminders, Google presence, and patient follow-ups — automated.",
-    images: [defaultOg.url],
-  },
-};
+export const servicesMetadata = pageMeta(
+  "/services",
+  "Dental SEO, Social Ads & WhatsApp Booking Services",
+  "Explore local SEO, clinic websites, video ads and WhatsApp booking tools for dentists across Pakistan. See what your front desk can automate.",
+);
 
-export const pricingMetadata: Metadata = {
-  title: "Dental Clinic Marketing Packages & Pricing",
-  description:
-    "Quick Audit at PKR 1,000 one-time, or the full Growth Package at PKR 24,999/month: video & image ads, social media management, paid ads, plus a free website, admin panel, patient conferencing app & WhatsApp automation.",
-  alternates: { canonical: "https://thedentalos.com/pricing" },
-  openGraph: {
-    title: "Dental Clinic Marketing Packages & Pricing",
-    description:
-      "Quick Audit (PKR 1,000 one-time) or Growth Package (PKR 24,999/month) with video & image ads, social media management, paid ads, plus free website, admin panel, patient app & WhatsApp automation.",
-    images: [defaultOg],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Dental Clinic Marketing Packages & Pricing",
-    description:
-      "Quick Audit (PKR 1,000 one-time) or Growth Package (PKR 24,999/month) with everything included.",
-    images: [defaultOg.url],
-  },
-};
-
-export const howItWorksMetadata: Metadata = {
-  title: "How Dental Clinic Growth Automation Works",
-  description:
-    "Four steps to fill more chairs: free audit, website setup, WhatsApp automation, and ongoing growth. Built for dental clinics in Pakistan.",
-  alternates: { canonical: "https://thedentalos.com/how-it-works" },
-  openGraph: {
-    title: "How Dental Clinic Growth Automation Works",
-    description:
-      "Book a free audit → Website setup → WhatsApp automation → Grow. Simple, step-by-step process for dental clinics.",
-    images: [defaultOg],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "How Dental Clinic Growth Automation Works",
-    description:
-      "Book a free audit → Website setup → WhatsApp automation → Grow. Simple process for dental clinics.",
-    images: [defaultOg.url],
-  },
-};
+export const howItWorksMetadata = pageMeta(
+  "/how-it-works",
+  "How WhatsApp Bookings Work for Dental Clinics",
+  "Try an interactive dental appointment reminder. Learn how DentalOS connects WhatsApp bookings, schedule changes and follow-ups to your clinic website.",
+);
 
 export const resultsMetadata: Metadata = {
-  title: "Dental Clinic Growth Approach",
-  description:
-    "See how DentalOS approaches WhatsApp reminders, patient follow-ups, websites, SEO, and marketing for dental clinics across Pakistan.",
-  alternates: { canonical: "https://thedentalos.com/results" },
-  openGraph: {
-    title: "Dental Clinic Growth Approach",
-    description:
-      "Explore DentalOS services designed to help dental clinics reduce no-shows, improve bookings, and build a stronger online presence.",
-    images: [defaultOg],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Dental Clinic Growth Approach",
-    description: "How DentalOS helps dental clinics across Pakistan grow.",
-    images: [defaultOg.url],
-  },
+  ...pageMeta(
+    "/results",
+    "Dental Clinic Case Studies in Pakistan",
+    "Explore the Dr. Hashim & Associates website in Islamabad, from finding a dental service to requesting an appointment online or by WhatsApp.",
+  ),
+  ...(!caseStudies.length && { robots: { index: false, follow: true } }),
 };
 
-export const aboutMetadata: Metadata = {
-  title: "About Our Dental Clinic Growth Services",
-  description:
-    "We're a Pakistan-based growth agency focused exclusively on dental clinics. Here's why we chose this vertical and how we help.",
-  alternates: { canonical: "https://thedentalos.com/about" },
-  openGraph: {
-    title: "About Our Dental Clinic Growth Services",
-    description: "Why we focus exclusively on dental clinic growth in Pakistan.",
-    images: [defaultOg],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About Our Dental Clinic Growth Services",
-    description: "Why we focus exclusively on dental clinic growth in Pakistan.",
-    images: [defaultOg.url],
-  },
-};
+export const aboutMetadata = pageMeta(
+  "/about",
+  "Our Dental Marketing Team in Islamabad",
+  "Meet the people behind DentalOS and learn how our engineers and marketing team work with dental practices in Islamabad and across Pakistan.",
+);
 
-export const contactMetadata: Metadata = {
-  title: "Contact DentalOS for a Clinic Growth Audit",
-  description:
-    "Get in touch via WhatsApp or our contact form. Fastest way to reach us is WhatsApp — usually respond within a few hours.",
-  alternates: { canonical: "https://thedentalos.com/contact" },
-  openGraph: {
-    title: "Contact DentalOS for a Clinic Growth Audit",
-    description:
-      "Chat with us on WhatsApp or fill out our contact form for a free clinic growth audit.",
-    images: [defaultOg],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact DentalOS for a Clinic Growth Audit",
-    description:
-      "Chat with us on WhatsApp or fill out our contact form for a free clinic growth audit.",
-    images: [defaultOg.url],
-  },
-};
+export const contactMetadata = pageMeta(
+  "/contact",
+  "Contact Our Dental Marketing Team in Pakistan",
+  "Contact DentalOS in Islamabad by WhatsApp, phone or email. Discuss your clinic goals, claim a free clinic audit or arrange a weekend meeting.",
+);
 
-export const blogIndexMetadata: Metadata = {
-  title: "Dental Clinic Growth Insights",
-  description:
-    "Practical guides for dental clinics in Pakistan: reduce no-shows, improve your Google listing, and grow your practice with WhatsApp.",
-  alternates: { canonical: "https://thedentalos.com/blog" },
-  openGraph: {
-    title: "Dental Clinic Growth Insights",
-    description:
-      "Practical guides for dental clinics: WhatsApp reminders, Google Business Profile, recall strategies, and more.",
-    images: [defaultOg],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Dental Clinic Growth Insights",
-    description: "Practical guides for dental clinics in Pakistan.",
-    images: [defaultOg.url],
-  },
-};
+export const blogIndexMetadata = pageMeta(
+  "/blog",
+  "Dental Marketing & Patient Booking Guides",
+  "Practical guides for dentists in Pakistan on Google Business Profile, WhatsApp reminders, patient recalls and tracking attended visits.",
+);
 
-// ---------------------------------------------------------------------------
-// JSON-LD structured data helpers
-// ---------------------------------------------------------------------------
+export const privacyMetadata = pageMeta(
+  "/privacy",
+  "Privacy Policy",
+  "How DentalOS handles clinic enquiry details, WhatsApp messages and website analytics on thedentalos.com.",
+);
 
 export function organizationSchema() {
   return {
@@ -173,8 +94,14 @@ export function organizationSchema() {
     name: siteConfig.name,
     url: siteConfig.url,
     logo: `${siteConfig.url}${siteConfig.logo}`,
+    email: siteConfig.email,
     description:
       "Growth services for dental clinics in Pakistan, including WhatsApp automation, websites, SEO, paid ads, social media, and patient follow-ups.",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Islamabad",
+      addressCountry: "PK",
+    },
     areaServed: {
       "@type": "Country",
       name: siteConfig.serviceArea,
@@ -191,9 +118,35 @@ export function organizationSchema() {
         closes: siteConfig.hours.closes,
       },
     })),
-    sameAs: [siteConfig.social.instagram, siteConfig.social.facebook].filter(
-      Boolean
-    ),
+    sameAs: [siteConfig.social.instagram, siteConfig.social.facebook].filter(Boolean),
+  };
+}
+
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    url: siteConfig.url,
+    name: siteConfig.name,
+    description: siteConfig.tagline,
+    inLanguage: "en-PK",
+    publisher: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+  };
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: new URL(item.path, siteConfig.url).href,
+    })),
   };
 }
 
@@ -212,6 +165,18 @@ export function serviceSchema() {
       "@type": "Country",
       name: siteConfig.serviceArea,
     },
+    offers: pricingPlans.map(plan => ({
+      "@type": "Offer",
+      name: plan.title,
+      url: `${siteConfig.url}/pricing#${plan.id}`,
+      description: plan.note,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: plan.price,
+        priceCurrency: "PKR",
+        unitCode: "MON",
+      },
+    })),
     serviceType: [
       "WhatsApp automation",
       "Dental clinic websites and SEO",
@@ -243,19 +208,22 @@ export function articleSchema(post: BlogPost) {
     "@type": "Article",
     headline: post.title,
     datePublished: post.date,
+    dateModified: post.date,
+    inLanguage: "en-PK",
     description: post.excerpt,
-    image: `${siteConfig.url}/api/og?title=${encodeURIComponent(post.title)}`,
+    image: {
+      "@type": "ImageObject",
+      url: `${siteConfig.url}/api/og?${new URLSearchParams({ title: post.title, subtitle: post.excerpt })}`,
+      width: 1200,
+      height: 630,
+    },
     author: {
       "@type": "Organization",
       name: post.author ?? siteConfig.name,
+      url: siteConfig.url,
     },
     publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteConfig.url}${siteConfig.logo}`,
-      },
+      "@id": `${siteConfig.url}/#organization`,
     },
     mainEntityOfPage: {
       "@type": "WebPage",

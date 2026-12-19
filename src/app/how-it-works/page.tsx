@@ -1,40 +1,79 @@
-import type { Metadata } from "next";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { TechDemoSection } from "@/components/sections/TechDemoSection";
-import { FinalCtaBand } from "@/components/sections/FinalCtaBand";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
-import { howItWorksMetadata } from "@/config/seo";
-import { siteConfig } from "@/config/site";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Intro, Invitation, JsonLd } from "@/components/site/Common";
+import { BookingDemo } from "@/components/site/BookingDemo";
+import { breadcrumbSchema, howItWorksMetadata } from "@/config/seo";
 
-export const metadata: Metadata = howItWorksMetadata;
+export const metadata = howItWorksMetadata;
+
+const steps = [
+  [
+    "Choose a starting point",
+    "Tell us where you lose bookings. For a limited time, you can get a free written clinic audit before choosing a plan.",
+  ],
+  [
+    "Set up the booking process",
+    "We connect your Google listing and WhatsApp enquiry links. Your team checks the schedule and approves the messages before launch.",
+  ],
+  [
+    "Review attended visits",
+    "We review enquiries, confirmed bookings and visits with your team. If patients book but miss visits, we work on reminders before increasing ad spend.",
+  ],
+];
 
 export default function HowItWorksPage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-4xl px-4 py-10 text-center sm:px-5 md:py-20">
-          <AnimatedSection>
-            <h1 className="font-display text-3xl font-medium text-ink md:text-5xl">
-              From first message to full automation
-            </h1>
-            <p className="mt-3 text-base leading-relaxed text-ink-soft md:text-lg">
-              Four steps to fill more chairs — and keep them filled.
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "How it works", path: "/how-it-works" },
+        ])}
+      />
+      <Intro
+        label="How it works"
+        title={
+          <>
+            From enquiry to <em>appointment.</em>
+          </>
+        }
+      >
+        See how a WhatsApp reminder fits into your front desk’s day, then explore what it takes to
+        set up.
+      </Intro>
+      <section className="tint">
+        <div className="wrap section reminder-example">
+          <div>
+            <p className="eyebrow">Interactive demo</p>
+            <h2>Try a patient reminder</h2>
+            <p className="lead">
+              Confirm or change the time, then watch the clinic’s schedule update. This demo uses
+              sample appointments and sends no messages.
             </p>
-          </AnimatedSection>
+          </div>
+          <BookingDemo />
+          <Link className="text-link" href="/blog/reduce-no-shows-whatsapp-dental-clinic">
+            Read the reminder guide <ArrowRight size={18} />
+          </Link>
         </div>
       </section>
-
-      <ProcessSteps />
-
-      <TechDemoSection />
-
-      <AnimatedSection>
-        <FinalCtaBand
-          headline="Ready to start with a free audit?"
-          cta={{ label: "Chat on WhatsApp", href: siteConfig.whatsappLink }}
-        />
-      </AnimatedSection>
+      <section className="wrap section overview">
+        <div>
+          <h2>Getting started</h2>
+          <Link className="text-link" href="/pricing">
+            Compare plans <ArrowRight size={18} />
+          </Link>
+        </div>
+        <ol className="steps">
+          {steps.map(([title, body]) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <Invitation />
     </>
   );
 }

@@ -11,6 +11,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "templates/**",
     "next-env.d.ts",
     // Third-party skill scripts
     ".claude/**",

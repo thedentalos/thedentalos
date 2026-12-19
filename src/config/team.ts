@@ -5,7 +5,7 @@ export const teamMembers: TeamMember[] = [
     name: "Hassan Mohiuddin",
     role: "Technical Lead",
     specialty: "Technical",
-    bio: "Leads the technical build at DentalOS — the websites, admin panel, and patient conferencing app that clinics run on. Turns complex automation into something a front desk can use without training.",
+    bio: "Leads the technical build at DentalOS — the clinic websites, admin panel, and booking systems that practices run on. Turns complex automation into something a front desk can use without training.",
     image: "/images/hassan.jpeg",
   },
   {
@@ -19,14 +19,14 @@ export const teamMembers: TeamMember[] = [
     name: "Kaif Anwar",
     role: "Growth & Sales Lead",
     specialty: "Marketing & Sales",
-    bio: "Owns growth and client relationships — plans a clinic's marketing strategy, video and image ads, and makes sure every rupee of ad spend works harder to fill chairs.",
+    bio: "Owns growth and client relationships — plans a clinic’s marketing strategy, video and image ads, and makes sure every rupee of ad spend works harder to fill chairs.",
     image: "/images/kaif.jpeg",
   },
   {
     name: "Zaid Masood",
     role: "Marketing Lead",
     specialty: "Marketing & Sales",
-    bio: "Runs social media, ad campaigns, and day-to-day client communication — turning a clinic's online presence into booked appointments and long-term patients.",
+    bio: "Runs social media, ad campaigns, and day-to-day client communication — turning a clinic’s online presence into booked appointments and long-term patients.",
     image: "/images/zaid.jpeg",
   },
 ];

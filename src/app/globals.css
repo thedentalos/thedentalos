@@ -1,312 +1,198 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "./";
+@source "../components/site/Packages.tsx";
 
-/* ------------------------------------------------------------------ */
-/* Design tokens — DentalOS (Deep Teal + Light Teal accent)           */
-/* ------------------------------------------------------------------ */
-
-@theme inline {
-  /* Ink family — text */
-  --color-ink: #1A2B33;
-  --color-ink-soft: #5E7580;
-
-  /* Enamel family — backgrounds (warm off-white) */
-  --color-enamel: #FAF8F5;
-  --color-enamel-dim: #F2EEEA;
-
-  /* Teal family — primary brand */
-  --color-teal: #0C3B4C;
-  --color-teal-light: #1A5F7A;
-  --color-teal-tint: #E8F4F8;
-
-  /* Accent family — dental light teal CTA */
-  --color-coral: #22A7B5;
-  --color-coral-deep: #188A96;
-  --color-coral-tint: #E6F8FA;
-
-  /* Glass surfaces */
-  --color-glass-bg: rgba(255, 255, 255, 0.72);
-  --color-glass-border: rgba(255, 255, 255, 0.5);
-
-  /* Borders & dividers (warm) */
-  --color-line: #E0DAD2;
-
-  /* White */
-  --color-white: #FFFFFF;
-
-  /* Font families — driven by CSS variables set in layout.tsx */
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-ibm-plex-sans);
-  --font-mono: var(--font-ibm-plex-mono);
-
-  /* Border radius */
-  --radius-DEFAULT: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+@font-face {
+  font-family: "DM Sans";
+  src: url("/brand/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
 }
-
-/* ------------------------------------------------------------------ */
-/* Base typography                                                     */
-/* ------------------------------------------------------------------ */
-
-body {
-  background-color: var(--color-enamel);
-  color: var(--color-ink);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-h1, h2, h3 {
-  font-family: var(--font-display), Georgia, serif;
+@font-face {
+  font-family: Caveat;
+  src: url("/brand/caveat.woff2") format("woff2");
   font-weight: 500;
-  line-height: 1.15;
-  color: var(--color-ink);
+  font-display: swap;
 }
 
-h1 { font-size: clamp(2.25rem, 5.5vw, 4rem); letter-spacing: -0.02em; }
-h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -0.01em; }
-h3 { font-size: 1.25rem; }
-
-p { margin-bottom: 1rem; }
-
-a {
-  color: var(--color-teal-light);
-  text-decoration: none;
-}
-a:hover { color: var(--color-teal); }
-
-small, .text-caption { font-size: 0.8125rem; }
-
-hr { border-color: var(--color-line); }
-
-/* ------------------------------------------------------------------ */
-/* Blog post prose                                                     */
-/* ------------------------------------------------------------------ */
-
-.prose-custom h2 {
-  font-size: 1.5rem;
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-  color: var(--color-ink);
-}
-
-.prose-custom h3 {
-  font-size: 1.25rem;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-}
-
-.prose-custom p {
-  margin-bottom: 1.25rem;
-  color: var(--color-ink-soft);
-}
-
-.prose-custom ol,
-.prose-custom ul {
-  margin-bottom: 1.25rem;
-  padding-left: 1.5rem;
-  color: var(--color-ink-soft);
-}
-
-.prose-custom li { margin-bottom: 0.5rem; }
-
-.prose-custom a {
-  color: var(--color-coral);
-  text-decoration: underline;
-}
-.prose-custom a:hover { color: var(--color-coral-deep); }
-
-.prose-custom strong {
-  color: var(--color-ink);
-  font-weight: 600;
-}
-
-/* ------------------------------------------------------------------ */
-/* Premium CSS Utilities                                               */
-/* ------------------------------------------------------------------ */
-
-/* Gradient text — teal accent */
-.text-gradient {
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-image: linear-gradient(135deg, var(--color-teal) 0%, var(--color-teal-light) 100%);
-}
-
-/* Gradient text — dark */
-.text-gradient-dark {
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-image: linear-gradient(135deg, var(--color-ink) 0%, var(--color-teal) 100%);
-}
-
-/* Glass card — frosted glass surface */
-.glass-card {
-  background: var(--color-glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-glass-border);
-  box-shadow: 0 4px 24px rgba(26, 43, 51, 0.04);
-  border-radius: var(--radius-lg);
-}
-
-/* Glass card — hover state */
-.glass-card-hover {
-  transition: all 0.3s cubic-bezier(0.21, 0.47, 0.32, 0.98);
-}
-.glass-card-hover:hover {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 8px 32px rgba(26, 43, 51, 0.08);
-  transform: translateY(-2px);
-}
-
-/* Glass header — sticky nav bar */
-.glass-header {
-  background: rgba(250, 248, 245, 0.95);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(224, 218, 210, 0.5);
-}
-
-/* Bento grid — asymmetric card layout */
-.bento-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-.bento-grid > :first-child {
-  grid-column: span 2;
-}
-@media (max-width: 768px) {
-  .bento-grid {
-    grid-template-columns: 1fr;
-  }
-  .bento-grid > :first-child {
-    grid-column: span 1;
-  }
-}
-
-/* Subtle glow effects */
-.glow-coral {
-  box-shadow: 0 4px 20px rgba(34, 167, 181, 0.2), 0 2px 8px rgba(34, 167, 181, 0.1);
-}
-.glow-teal {
-  box-shadow: 0 4px 20px rgba(12, 59, 76, 0.1), 0 2px 8px rgba(12, 59, 76, 0.05);
-}
-
-/* Hero background — subtle, warm */
-.bg-hero {
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(12, 59, 76, 0.06), transparent),
-    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(34, 167, 181, 0.04), transparent),
-    var(--color-enamel);
-}
-
-/* Shimmer loading animation */
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    var(--color-enamel-dim) 0%,
-    var(--color-enamel) 50%,
-    var(--color-enamel-dim) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-}
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-/* Text balance for headlines */
-.text-balance {
-  text-wrap: balance;
-}
-
-/* ------------------------------------------------------------------ */
-/* Typewriter effect                                                   */
-/* ------------------------------------------------------------------ */
-
-.typewriter-cursor {
-  display: inline-block;
-  width: 3px;
-  height: 1em;
-  background-color: var(--color-coral);
-  margin-left: 2px;
-  animation: blink 1s step-end infinite;
-  vertical-align: text-bottom;
-}
-
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
-
-/* ------------------------------------------------------------------ */
-/* Continuous motion                                                    */
-/* ------------------------------------------------------------------ */
-
-/* Horizontal marquee / ticker */
-@keyframes ticker-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.ticker-track {
-  animation: ticker-scroll 32s linear infinite;
-  will-change: transform;
-}
-
-/* Gentle float */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-.animate-float-delayed {
-  animation: float 7s ease-in-out 1.2s infinite;
-}
-
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track,
-  .animate-float,
-  .animate-float-delayed,
-  .typewriter-cursor {
-    animation: none;
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* Phone-first base                                                    */
-/* ------------------------------------------------------------------ */
-
-html {
+:root {
+  --ink: #10152c;
+  --body: #404860;
+  --blue: #3046ed;
+  --deep: #182143;
+  --mist: #f3f5ff;
+  --line: #dadfee;
+  --gutter: clamp(1.25rem, 7vw, 10rem);
+  --space: clamp(3.25rem, 6.2vw, 6.5rem);
+  --offer-height: 46px;
+  scroll-padding-block-start: calc(100px + var(--offer-height));
   -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  scroll-behavior: smooth;
+}
+body {
+  color: var(--ink);
+  font: 400 1rem/1.6 "DM Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+@layer base {
+  h1, h2 {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-weight: 680;
+    line-height: 1.08;
+    letter-spacing: -.058em;
+    word-spacing: .025em;
+    text-wrap: balance;
+  }
+  h1 {font-size: clamp(2.3rem, 4.6vw, 4.6rem)}
+  h2 {font-size: clamp(2.1rem, 3.45vw, 3.5rem)}
+  h3 {font-size: clamp(1.22rem, 1.65vw, 1.5rem); font-weight: 650; line-height: 1.25; letter-spacing: -.035em}
+  h1 em, h2 em {color: var(--blue); font-style: normal}
+  p {color: var(--body); text-wrap: pretty}
+  a, button, summary {cursor: pointer; transition: color .18s ease, background .18s ease, transform .18s ease}
+  summary {list-style: none}
+  summary::-webkit-details-marker {display:none}
+  ::selection {background: #c4cdff; color: #10152c}
+  :focus-visible {outline: 3px solid #3046ed; outline-offset: 4px}
+}
+.skip-link {position: fixed; left: 1rem; top: -8rem; z-index: 20; padding: .6rem 1rem; background: white}
+.skip-link:focus {top: 1rem}
+.wrap {width: min(100% - 2 * var(--gutter), 1280px); margin-inline: auto}
+.tint {background: var(--mist)}
+.section {padding-block: var(--space)}
+.split, .actions, .text-link, .button, .demo-link, .eyebrow, .wordmark {display: flex; align-items: center}
+.split {justify-content: space-between; gap: 2rem}
+.actions {gap: clamp(1.25rem, 2.2vw, 2.25rem); flex-wrap: wrap}
+.button, .text-link, .demo-link {
+  display: inline-flex;
+  justify-content: center;
+  gap: .7rem;
+  min-height: 46px;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -.015em;
+  line-height: 1.3;
+  text-align: center;
+}
+.button {
+  padding: 1.03rem 1.62rem;
+  border-radius: .5rem;
+  background: var(--blue);
+  color: white;
+  min-height: 56px;
+}
+.button svg {width: 1.35em; height: 1.35em; flex-shrink: 0}
+.button.compact {font-size: .95rem; padding: .74rem 1.3rem; min-height: 46px; background: var(--blue); border-radius: .5rem}
+.text-link {color: #253bd3; text-align: left}
+.text-link svg, .button svg, .service svg {transition: transform .2s ease; flex: none}
+.eyebrow {
+  gap: .8rem;
+  margin-bottom: 1.25rem;
+  font-size: .82rem;
+  font-weight: 750;
+  color: #3046ed;
+  letter-spacing: .09em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
-*,
-*::before,
-*::after {
-  -webkit-tap-highlight-color: transparent;
+.lead {font-size: clamp(1.07rem, 1.37vw, 1.25rem); line-height: 1.58; margin-top: 1.35rem; letter-spacing: -.01em}
+.wordmark {gap: .32rem; font-size: 1.75rem; letter-spacing: -.055em; font-weight: 760; line-height: 1; width: fit-content}
+.wordmark svg {color: var(--blue)}
+.masthead {background: #fff; position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 0 #111a3d12}
+.audit-banner {
+  display: flex; align-items: center; justify-content: center; gap: clamp(.6rem, 2vw, 1.6rem);
+  background: var(--blue); color: white; font-size: .93rem; line-height: 1.3;
+  min-height: var(--offer-height); padding: .32rem .6rem;
+}
+.audit-action {white-space: nowrap; padding: .37rem .8rem; background: white; color: #2133bb; border-radius: .4rem; font-weight: 700; font-size: .89em}
+.audit-banner:hover .audit-action {background: #e8ebff}
+.audit-banner:focus-visible {outline: 2px solid white; outline-offset: -4px}
+@media (max-width: 490px) {
+  .audit-banner {font-size: clamp(.78rem, 3.4vw, .9rem)}
+  .audit-action {font-size: 1em; padding-inline: .6rem}
+}
+.mast-row, .main-nav, .phone-menu summary {display: flex; align-items: center}
+.mast-row {justify-content: space-between; gap: 1rem; height: clamp(78px, 6.1vw, 90px)}
+.main-nav {gap: clamp(1.25rem, 2.65vw, 2.8rem)}
+.main-nav a, .phone-menu a {font-weight: 550; font-size: .97rem; position: relative; padding-block: .7rem}
+.main-nav a::after {content:""; position: absolute; inset: auto 0 .28rem; height: 2px; background: var(--blue); transform: scaleX(0); transition: transform .2s}
+.main-nav a:is(:hover,[aria-current])::after {transform: scaleX(1)}
+.masthead nav a:is(:hover,[aria-current]) {color: var(--blue)}
+.phone-menu, .phone-menu[open] summary svg:first-child, .phone-menu:not([open]) summary svg:last-child {display: none}
+.invitation {background: #17214b; color: #fff; padding-block: var(--space)}
+.invitation h2 {font-size: clamp(2rem, 3.15vw, 3.2rem)}
+.invitation p {max-width: 53ch}
+.invitation p {margin-top: 1rem; color: #d4ddfc}
+.invitation .actions {flex-shrink: 0}
+.invitation .button {background: #ffffff; color: #273ad6}
+.invitation .text-link {color: white}
+.invitation :focus-visible {outline-color: white}
+.site-footer {padding-top: 4rem; color: var(--body); font-size: .95rem}
+.footer-grid, .footer-grid > *:not(a) {display: grid; gap: .6rem; align-content: start}
+.footer-grid {grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 2rem}
+.footer-grid strong, .site-footer .wordmark {color: var(--ink)}
+.footer-grid p {margin-top: .6rem; max-width: 29ch}
+.footer-grid strong {margin: .5rem 0}
+.site-footer a {width: fit-content}
+.site-footer a:hover {color: var(--blue); text-decoration: underline; text-underline-offset: .25rem}
+.footer-end {display: flex; align-items: center; gap: 1.5rem; padding-block: 1.5rem; border-top: 1px solid var(--line); margin-top: 3.5rem; font-size: .9rem}
+.footer-end small {margin-right: auto; font-size: inherit}
+
+@media (hover: hover) {
+  .button:hover {background: #1b2fbf; transform: translateY(-2px)}
+  .invitation .button:hover {background: #e1e6ff}
+  .text-link:hover svg {transform: translateX(4px)}
+  .button.compact:hover svg {transform: translate(2px,-2px)}
+   .demo-link:hover, .service:hover h3 {color: var(--blue)}
+
 }
 
-/* Mobile bottom nav safe area padding */
-@media (max-width: 767px) {
-  .pb-mobile-nav {
-    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+@media (max-width: 1080px) {
+  :root {--gutter: 5vw}
+  .main-nav {gap: 1.2rem}
+  .invitation .split {align-items: flex-start; flex-direction: column}
+}
+@media (max-width: 1000px) {
+  .main-nav {gap: 1rem}
+  .main-nav a {font-size: .9rem}
+}
+@media (max-width: 900px) {
+  .mast-row {height: 72px; gap: .85rem}
+  .main-nav {display: none}
+  .mast-row .button {margin-left: auto}
+  .phone-menu {display: block}
+  .phone-menu summary {justify-content: center; width: 44px; height: 44px; margin-right: -.6rem}
+  .phone-menu nav {
+    display: grid; position: absolute; top: 100%; left: 0; width: 100%;
+    padding: .5rem var(--gutter) 1.2rem;
+    box-shadow: 0 18px 24px #111a3d15;
+    background: white; max-height: calc(100dvh - 72px - var(--offer-height)); overflow-y:auto;
   }
+  .phone-menu a {border-top: 1px solid var(--line)}
+  .footer-grid {grid-template-columns: repeat(2, 1fr)}
+}
+@media (max-width: 760px) {
+  :root {--gutter: max(1.1rem, 5.6vw); scroll-padding-top: calc(78px + var(--offer-height))}
+  .mast-row {height: 66px; gap: .65rem}
+  .wordmark {font-size: 1.45rem; gap: .25rem}
+  .wordmark svg {width: 31px; height: 34px}
+  .button.compact {font-size: .85rem; padding: .62rem .85rem; gap: .4rem; min-height: 42px}
+  .eyebrow {font-size: clamp(.65rem, 2.65vw, .75rem); gap: .55rem; margin-bottom: .92rem; letter-spacing: .115em}
 
-  /* Push floating WhatsApp above the bottom nav on mobile */
-  .fab-mobile-safe {
-    bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)) !important;
-  }
+  .split {align-items: flex-start; flex-direction: column; gap: 1rem}
+  .actions {gap: 1.1rem}
+  .button, .demo-link {font-size: .95rem; gap: .55rem}
+  .button {min-height: 50px; padding: .9rem 1.15rem}
+  .lead {line-height: 1.54; margin-top: 1.1rem}
+  .site-footer {padding-top: 2.8rem}
+  .footer-grid {gap: 1.4rem}
+  .footer-grid > div {grid-column: 1 / -1}
+  .footer-end {margin-top: 1.75rem; flex-wrap: wrap; gap: .75rem 1.25rem}
+  .footer-end small {width: 100%}
+}
+@media (max-width: 365px) {
+  .mast-row .button svg {display: none}
+  .mast-row .wordmark {font-size: 1.23rem}
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {animation: none !important; transition: none !important; scroll-behavior: auto !important}
 }

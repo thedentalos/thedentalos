@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "DentalOS",
   tagline: "Automated growth for dental clinics in Pakistan",
   url: "https://thedentalos.com",
-  logo: "/images/dentalos-logo.jpeg",
+  logo: "/brand/dentalos.png",
   whatsappNumber: "+923320942094",
   contactNumbers: [
     "+923320942094",
@@ -32,3 +32,8 @@ export const siteConfig = {
   },
   copyright: `© ${new Date().getFullYear()} DentalOS. All rights reserved.`,
 } as const;
+
+export function formatPhone(phone: string) {
+  const match = phone.match(/^(\+92)(\d{3})(\d{7})$/);
+  return match ? `${match[1]} ${match[2]} ${match[3]}` : phone;
+}

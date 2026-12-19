@@ -3,24 +3,16 @@ export interface NavLink {
   href: string;
 }
 
-export interface PricingFeatureGroup {
-  title: string;
-  items: string[];
-}
-
 export interface PricingPlan {
   id: string;
   title: string;
-  tag?: string;
-  price: number;       // base monthly price in PKR (total price if oneTime)
-  priceUnit: string;   // e.g. "/month" or "/one-time"
-  features?: string[];
-  featureGroups?: PricingFeatureGroup[];
+  price: number; // base monthly price in PKR
+  priceUnit: string;
+  features: string[];
   featured: boolean;
   note: string;
   ctaText: string;
   ctaHref: string;
-  oneTime?: boolean;   // if true, hides billing toggle
 }
 
 export interface BillingOption {
@@ -28,12 +20,6 @@ export interface BillingOption {
   label: string;
   months: number;
   discountPercent: number; // e.g. 5 for 5%
-}
-
-export interface Testimonial {
-  id: string;
-  quote: string;
-  attribution: string;
 }
 
 export interface FAQItem {
@@ -45,8 +31,13 @@ export interface FAQItem {
 export interface CaseStudy {
   id: string;
   clinicName: string;
-  stats: { label: string; value: string }[];
+  location: string;
+  website: string;
+  desktopPreview: string;
+  mobilePreview: string;
   narrative: string;
+  highlights: { title: string; text: string }[];
+  stats?: { label: string; value: string }[];
   quote?: string;
 }
 

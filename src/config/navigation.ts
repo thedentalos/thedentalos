@@ -1,16 +1,13 @@
 import type { NavLink, CTAConfig } from "@/types";
-import { siteConfig } from "./site";
+import { caseStudies } from "./case-studies";
 
 export const navLinks: NavLink[] = [
+  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "How it works", href: "/how-it-works" },
   { label: "Pricing", href: "/pricing" },
-  { label: "How it Works", href: "/how-it-works" },
-  { label: "Results", href: "/results" },
+  ...(caseStudies.length ? [{ label: "Case studies", href: "/results" }] : []),
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
 ];
 
-export const ctaLink: CTAConfig = {
-  label: "Chat on WhatsApp",
-  href: siteConfig.whatsappLink,
-};
+export const ctaLink: CTAConfig = { label: "Talk to us", href: "/contact" };

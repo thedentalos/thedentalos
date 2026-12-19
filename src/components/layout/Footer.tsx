@@ -1,109 +1,60 @@
 import Link from "next/link";
+import { Brand } from "@/components/site/Brand";
 import { navLinks } from "@/config/navigation";
-import { siteConfig } from "@/config/site";
-import { MessageCircle, Mail, MapPin } from "lucide-react";
+import { serviceLocations } from "@/config/locations";
+import { formatPhone, siteConfig as site } from "@/config/site";
 
 export function Footer() {
   return (
-    <footer className="bg-teal text-white">
-      <div className="mx-auto max-w-7xl px-5 py-8 md:py-16">
-        <div className="grid gap-8 md:grid-cols-3">
-          {/* Brand */}
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-grid">
           <div>
-            <Link
-              href="/"
-              className="font-display text-xl font-semibold text-white no-underline hover:text-coral transition-colors"
-            >
-              {siteConfig.name}
-            </Link>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/60">
-              {siteConfig.tagline}
-            </p>
+            <Brand />
+            <p>Marketing and booking automation for dental clinics across Pakistan.</p>
           </div>
-
-          {/* Nav */}
+          <nav aria-label="Footer">
+            <strong>Explore</strong>
+            {navLinks.slice(1).map((link) => (
+              <Link key={link.href} href={link.href}>
+                {link.label}
+              </Link>
+            ))}
+            <Link href="/blog">Clinic guides</Link>
+          </nav>
+          <nav aria-label="Service areas">
+            <strong>Service areas</strong>
+            {serviceLocations.map((place) => (
+              <Link key={place.slug} href={`/dental-clinic-marketing/${place.slug}`}>
+                {place.name}
+              </Link>
+            ))}
+          </nav>
           <div>
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-coral">
-              Pages
-            </h3>
-            <ul className="space-y-1.5">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-white/60 no-underline hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-coral">
-              Contact
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                {siteConfig.contactNumbers.map((number, index) => (
-                  <a
-                    key={number}
-                    href={`https://wa.me/${number.slice(1)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-white/60 no-underline hover:text-white transition-colors"
-                  >
-                    <MessageCircle className="h-4 w-4 text-coral" strokeWidth={1.5} />
-                    WhatsApp {index + 1}: {number}
-                  </a>
-                ))}
-              </li>
-              <li>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="inline-flex items-center gap-2 text-sm text-white/60 no-underline hover:text-white transition-colors"
-                >
-                  <Mail className="h-4 w-4 text-coral" strokeWidth={1.5} />
-                  {siteConfig.email}
-                </a>
-              </li>
-              <li className="inline-flex items-center gap-2 text-sm text-white/60">
-                <MapPin className="h-4 w-4 text-coral" strokeWidth={1.5} />
-                {siteConfig.location}
-              </li>
-            </ul>
-
-            {/* Social */}
-            <div className="mt-4 flex gap-5">
-              {siteConfig.social.instagram && (
-                <a
-                  href={siteConfig.social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-white/60 no-underline hover:text-white transition-colors"
-                >
-                  Instagram
-                </a>
-              )}
-              {siteConfig.social.facebook && (
-                <a
-                  href={siteConfig.social.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-white/60 no-underline hover:text-white transition-colors"
-                >
-                  Facebook
-                </a>
-              )}
-            </div>
+            <strong>
+              <Link href="/contact">Contact us</Link>
+            </strong>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            {site.contactNumbers.map((phone) => (
+              <a key={phone} href={`tel:${phone}`}>
+                {formatPhone(phone)}
+              </a>
+            ))}
+            <a href={site.whatsappLink} target="_blank" rel="noopener noreferrer">
+              WhatsApp
+            </a>
+            <span>{site.location}</span>
           </div>
         </div>
-
-        {/* Copyright */}
-        <div className="mt-8 border-t border-white/10 pt-4 text-center">
-          <p className="text-xs text-white/40">{siteConfig.copyright}</p>
+        <div className="footer-end">
+          <small>{site.copyright}</small>
+          <Link href="/privacy">Privacy</Link>
+          <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
+          <a href={site.social.facebook} target="_blank" rel="noopener noreferrer">
+            Facebook
+          </a>
         </div>
       </div>
     </footer>

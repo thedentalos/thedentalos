@@ -1,0 +1,212 @@
+.intro {padding-block: clamp(3rem, 5.2vw, 5.5rem); text-align: center}
+.intro .eyebrow {justify-content: center}
+
+.intro h1 {max-width: 22ch; margin: auto}
+.intro .lead {max-width: 58ch; margin-inline: auto; text-wrap: balance}
+.status-page {padding-block: clamp(5rem, 10vw, 8.5rem)}
+.status-page .actions {justify-content: center; margin-top: 2rem}
+.service-list .feature {padding-block: 4rem; border-top: 1px solid var(--line)}
+.checks li::before {content: "–"; color: var(--blue)}
+.feature h2 {font-size: clamp(2rem,3vw,3rem)}
+.checks {display: grid; gap: .85rem; margin-top: 1.5rem}
+.checks li, .contact address > div {display: flex; align-items: flex-start; gap: .8rem; color: var(--body)}
+.contact address strong {width: 4rem; flex: none; color: var(--ink)}
+.steps {counter-reset: steps}
+.steps li {counter-increment: steps; position: relative; padding-left: 3.6rem}
+.steps li + li {margin-top: 2.2rem}
+.steps li::before {content: counter(steps,decimal-leading-zero); position: absolute; top: 0; left: 0; color: var(--blue); font-weight: 650; padding-top: .1rem}
+.steps p {margin-top: .55rem}
+
+body:has(dialog[open]) {overflow: hidden}
+dialog {
+  width: min(92vw, 32rem); max-height: 90dvh; margin: auto;
+  padding: clamp(1.25rem,4vw,2.25rem); border-radius: .8rem;
+  background: white; color: var(--ink); overscroll-behavior: contain;
+}
+dialog::backdrop {background: #0b123a99}
+dialog form button {position: absolute; top: .55rem; right: .55rem; border-radius: .4rem; width: 44px; height: 44px; line-height: 1; font-size: 1.7rem}
+dialog form button:hover {background: var(--mist)}
+dialog h2, .contact-form h2 {font-size: clamp(1.9rem, 2.6vw, 2.45rem)}
+#booking-dialog .booking {margin-block: 1.5rem .75rem}
+.booking {border-radius: .7rem; overflow: hidden; background: #e9edff; box-shadow: 0 15px 50px #1524490c}
+.chat-title {display: flex; align-items: center; gap: .7rem; padding: 1.2rem; background: var(--deep); color: white; font-weight: 650}
+.chat-title small {margin-left: auto; font-weight: 400}
+.chat-body {padding: clamp(.9rem,2.2vw,1.6rem); font-size: .97rem}
+.bubble, .response {max-width: 90%; width: fit-content; padding: .85rem 1rem; margin-bottom: .8rem; border-radius: .1rem 1rem 1rem; background: white; color: var(--ink)}
+.bubble svg {display: inline; margin-left: .6rem; color: var(--blue)}
+.response {margin-left: auto; background: #c7d2ff; border-radius: 1rem .1rem 1rem 1rem}
+.chat-body button {padding: .7rem .85rem; background: white; color: #253ad7; border-radius: .6rem; font-weight: 650; font-size: .9rem}
+.chat-body button + button {margin-left: .5rem}
+.chat-body button:hover {background: var(--blue); color: white}
+.chat-body .restart {margin-top: .55rem}
+.restart svg {display: inline; margin-right: .4rem}
+.reminder-example {max-width: 980px}
+.reminder-example .lead {max-width: 60ch; margin: .9rem 0 1.75rem}
+.reminder-example > .text-link {margin-top: 1rem}
+#booking-dialog {width: min(94vw, 58rem)}
+.booking {display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); background: white}
+.chat-panel {background: #e9edff}
+.booking .restart {grid-column: 1/-1; padding: .75rem; color: #253ad7; font-weight: 650; border-top: 1px solid var(--line)}
+.booking .restart:hover {background: var(--mist)}
+.log-title {display: flex; justify-content: space-between; align-items: center; font-weight: 700; padding: 1.2rem; border-bottom: 1px solid var(--line)}
+.log-title span {font-size: .84rem; color: var(--body); font-weight: 500}
+.log-slots {padding: .9rem}
+.log-entry {display: flex; align-items: center; height: 3.1rem; padding-inline: .75rem; font-size: .92rem; color: var(--body)}
+.log-entry strong {width: 6.1rem; font-variant-numeric: tabular-nums}
+.patient-slot {border-left: 3px solid #8c98bc; background: var(--mist); position: relative; z-index: 1; font-weight: 650}
+[data-choice="noon"] .patient-slot {transform: translateY(100%)}
+[data-choice="late"] .patient-slot {transform: translateY(200%)}
+:is([data-choice="noon"],[data-choice="late"]) .log-entry:nth-child(2),
+[data-choice="late"] .log-entry:nth-child(3) {transform: translateY(-100%)}
+.log-status {position: relative; display: flex; align-items: center; gap: .75rem; padding: 1.1rem 1.25rem; border-top: 1px solid var(--line)}
+.log-status small {display: block; color: var(--body)}
+.log-status svg {flex: none; stroke: #8c98bc; stroke-width: 2; stroke-linecap: round}
+.log-status path {opacity: 0}
+[data-booking="done"] .patient-slot {color: #2133bb; background: #e6ebff; border-color: var(--blue)}
+[data-booking="done"] .log-status {color: #2133bb}
+[data-booking="done"] circle {fill: var(--blue); stroke: var(--blue)}
+[data-booking="done"] .log-status path {opacity: 1; stroke: white}
+@media (prefers-reduced-motion: no-preference) {
+  [data-booking="done"] [data-result] {animation: rise .26s .26s backwards}
+  [data-booking="done"] .log-status::before {
+    content: ""; position: absolute; inset: -1px 0 auto; height: 2px; background: var(--blue);
+    transform-origin: left; animation: sync-line .85s ease-out forwards;
+  }
+  [data-booking="done"] .log-entry {transition: transform .43s .48s ease, background .3s .55s, border-color .3s .55s}
+  [data-booking="done"] .log-status > div {animation: rise .3s .88s backwards}
+  [data-booking="done"] .log-status svg {animation: stamp .42s .82s backwards}
+  [data-booking="done"] .log-status path {stroke-dasharray: 20; animation: tick .28s 1s backwards}
+  @keyframes tick {from {stroke-dashoffset: 20} to {stroke-dashoffset: 0}}
+  @keyframes stamp {from {transform: scale(.35); opacity: 0} 68% {transform: scale(1.12)} to {transform: scale(1); opacity: 1}}
+  @keyframes sync-line {from {transform: scaleX(0)} to {transform: scaleX(1)}}
+}
+@media (max-width: 760px) {
+  .booking {grid-template-columns: minmax(0,1fr)}
+  #booking-dialog {max-width: 30rem; padding: 1rem}
+  .booking .chat-title, .log-title {padding: .7rem .85rem}
+  .chat-body {font-size: .9rem; padding: .75rem}
+  .chat-body p {padding: .55rem .75rem; margin-bottom: .5rem}
+  .log-slots {padding: .4rem}
+  .log-entry {height: 2.35rem; font-size: .85rem}
+  .log-status {padding: .6rem .9rem}
+  .booking .restart {padding: .6rem}
+}
+
+.contact-form {border-radius: .8rem; padding: clamp(1.3rem,3vw,3rem); background: white; border: 1px solid var(--line)}
+.contact-form > p {margin-top: .7rem}
+.contact-form .button {width: 100%; margin-top: 1.5rem}
+.questions {max-width: 1080px}
+.questions {align-items: start; grid-template-columns: .85fr 1.25fr}
+.questions details {border-bottom: 1px solid var(--line)}
+.questions details:first-child {border-top: 1px solid var(--line)}
+.questions summary {display: flex; align-items: center; gap: 1rem; justify-content: space-between; font-weight: 650; line-height: 1.4; padding-block: 1.4rem}
+.questions svg {color: var(--blue); flex: none}
+.questions details[open] summary span {transform: rotate(45deg)}
+.questions details p {margin-bottom: 1.4rem}
+
+.contact {align-items: start}
+.contact .lead + .button {margin-block: 1.75rem 2.5rem}
+.contact address {display: grid; gap: .9rem; font-style: normal; max-width: 46ch}
+.contact address a {display: block; overflow-wrap: anywhere}
+.contact address a:hover, .contact-form a {text-decoration: underline}
+.contact-form {box-shadow: 0 20px 60px #10152c07}
+.contact-form > p {font-size: .92rem}
+.contact-form label {display: block; margin-top: 1.05rem; font-size: .95rem; font-weight: 600}
+.contact-form input, .contact-form textarea {display: block; border: 1px solid #8892af; border-radius: .6rem; width: 100%; padding: .7rem; font-size: 1rem; font-weight: 400; margin-top: .3rem}
+.contact-form ::placeholder {color: #515c79}
+.contact-form button:disabled {opacity: .7; cursor: progress}
+.contact-form [role=status]:empty {margin: 0}
+@media (scripting: none) {
+  .contact-form:not([action]), .chat-body button {display: none}
+}
+
+.team, .guide-list {padding-bottom: var(--space)}
+.team h2 {font-size: clamp(2rem, 2.8vw, 3rem); margin-bottom: 2rem}
+.team > div {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 2rem}
+.team img {width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin-bottom: 1.2rem}
+.team strong {display: block; color: var(--blue); font-size: .94rem; margin: .4rem 0 .75rem}
+.guide-list {max-width: 920px}
+.guide-list > a {display: block; padding-block: 2rem; border-top: 1px solid var(--line)}
+.guide-list h2, .guide h2 {font-size: clamp(1.75rem, 2.5vw, 2.3rem)}
+.guide-list p {margin-block: .8rem}
+.guide-list a:hover h2 {color: var(--blue)}
+.guide {max-width: 750px}
+.guide h1 {margin-block: 1.5rem; font-size: clamp(2.4rem,4.5vw,4rem)}
+.article-body {margin-top: 2.5rem; font-size: 1.13rem; line-height: 1.75}
+.article-body h2 {margin-block: 2.3rem 1.2rem}
+.article-body ol {list-style: decimal; padding-left: 1.4rem; color: var(--body)}
+.article-body :is(p,li,blockquote) {margin-bottom: 1rem}
+.article-body a {color: #253ad7; text-decoration: underline; text-underline-offset: 3px}
+.article-body blockquote {background: var(--mist); padding: 1.35rem; border-left: 3px solid var(--blue)}
+
+.case-list {padding-bottom: var(--space)}
+.case-study {
+  display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 6%;
+  grid-template-rows: auto auto; align-content: center;
+}
+.case-study + .case-study {margin-top: var(--space)}
+.case-study header {align-self: end}
+.case-location {display: flex; align-items: center; gap: .42rem; color: var(--blue); font-weight: 650; font-size: .94rem}
+.case-study h2 {font-size: clamp(2rem,3.05vw,3rem); margin-block: .75rem 1rem}
+.case-copy {align-self: start}
+.case-copy > div {margin-top: 1.25rem}
+.case-copy h3 {font-size: 1.12rem; margin-bottom: .35rem; letter-spacing: -.02em}
+.case-copy .text-link {margin-top: .9rem}
+.case-copy dl {display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap}
+.case-copy dd {color: var(--blue); font-size: 1.4rem; font-weight: 700}
+.case-copy blockquote {font-style: italic; border-left: 2px solid var(--blue); padding-left: 1rem; margin-top: 1rem}
+.case-preview {
+  grid-area: 1 / 1 / 3 / 2; align-self: center;
+  position: relative; aspect-ratio: 1.26; width: 100%; border-radius: .8rem;
+  background: #e1e6ff;
+}
+.case-desktop, .case-phone {
+  position: absolute; overflow: hidden; background: white;
+  box-shadow: 0 16px 32px -10px #123a6040, 0 2px 6px #123a6014;
+}
+.case-desktop {width: 85%; top: 12%; left: 6%; border-radius: .65rem}
+.case-desktop div {
+  padding: .45em; border-bottom: 1px solid #dfebf4; font-size: clamp(.48rem, .75vw, .65rem);
+  color: var(--body); text-align: center; font-weight: 550; background: #f8fafc;
+}
+.case-desktop div::before {
+  content: ""; position: absolute; left: 3%; top: 1em; border-radius: 50%;
+  width: .58em; height: .58em; background: #bdcddc; box-shadow: 1em 0 #bdcddc, 2em 0 #bdcddc;
+}
+.case-phone {
+  width: 24%; bottom: 9%; right: 6%; border: clamp(3px, .35vw, 6px) solid #183243;
+  border-radius: 14% / 7%; transition: transform .35s ease;
+}
+@media (hover: hover) {
+  .case-preview:hover .case-phone {transform: translateY(-6px)}
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open], #plan-finder [data-match]:not([hidden]), .chat-body [data-options]:not([hidden]) {animation: rise .22s ease-out}
+  .case-phone {animation: rise .45s ease-out .15s backwards}
+}
+@keyframes rise {from {opacity: 0; transform: translateY(12px)}}
+
+
+@media (max-width: 900px) {
+  .case-study {display: block; max-width: 620px; margin-inline: auto}
+  .case-study .case-preview {margin-block: 1.5rem}
+}
+@media (max-width: 950px) {
+  .feature, .overview {column-gap: 1.4rem}
+
+}
+@media (max-width: 760px) {
+
+  .intro .lead {text-wrap: pretty}
+  .service-list .feature {padding-block: 2.25rem}
+  .questions {grid-template-columns: minmax(0,1fr)}
+  .contact .lead + .button {margin-bottom: 1.75rem}
+}
+@media (max-width: 420px) {
+  .chat-body button {display: block; width: 100%}
+  .chat-body button + button {margin: .6rem 0 0}
+  .chat-body button[hidden] {display: none}
+  .chat-title {font-size: .86rem; padding: 1rem}
+  .contact-form {padding: 1.2rem}
+  .contact address > div {font-size: .95rem}
+}

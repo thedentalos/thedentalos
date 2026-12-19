@@ -1,0 +1,139 @@
+/* The appointment pad is a sample schedule. All dimensions scale with its column. */
+.hero {background: #eef1ff; overflow: clip}
+.hero-wrap {display: grid; grid-template-columns: 54% 46%; align-items: center; padding-block: clamp(3rem, 5.4vw, 6rem)}
+.hero-copy {position: relative; z-index: 1}
+.hero .eyebrow {margin-bottom: 1.4rem}
+.hero h1 {font-size: clamp(2.7rem, 5.36vw, 5.12rem); line-height: 1.025; letter-spacing: -.063em; font-weight: 700}
+.hero .lead {max-width: min(24em, 90%); margin-block: 1.5rem 1.85rem; color: #36405f; font-size: clamp(1.05rem,1.4vw,1.28rem)}
+.hero .button span {font-size: 1.25rem; transition: transform .2s}
+.hero .button:hover span {transform: translateX(4px)}
+.demo-link, .hero-price a {text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px}
+.hero-price {font-size: .9rem; margin-top: 1.25rem}
+.hero-price a {margin-left: .25rem; color: var(--ink); font-weight: 600}
+.diary-scene {position: relative; container-type: inline-size; width: 100%; aspect-ratio: 1.18; pointer-events: none}
+.diary {
+  position: absolute; width: 75%; left: 14%; top: 3.5%; transform: rotate(6deg);
+  background: var(--blue); color: white; font-size: 4cqw; padding: 0 1.4% 1.7%; border-radius: .55em;
+  box-shadow: .12em .18em 0 #1a2db2, .5em .9em 1.15em -.35em #22349538, .35em 1.25em 2em #2031971a;
+}
+.diary-heading {display: flex; align-items: center; justify-content: space-between; padding: 1.28em .85em .64em; font-size: 1.18em; font-weight: 640; letter-spacing: -.045em}
+.diary-heading svg {width: 1.05em; height: auto}
+.rings {position: absolute; inset: 0 6% auto; display: flex; justify-content: space-between}
+.rings i {position: relative; width: .47em; height: .5em; background: #091858; border-radius: 100%; margin-top: .27em}
+.rings i::after {
+  content: ""; position: absolute; width: .26em; height: 1.18em; bottom: .02em; left: .1em;
+  border-radius: 2em; background: #1d2446; box-shadow: inset .08em 0 #7f89a8, .065em 0 0 #0c1437, .12em .06em .12em #12228a7a;
+}
+.diary-paper {
+  background: #fffefa; padding: .42em 1.05em 1.22em; margin-bottom: .22em;
+  border-radius: .1em .1em .3em .3em; color: #172040;
+  box-shadow: 0 .07em #c6c9db, 0 .13em white, 0 .17em #c6c9db, 0 .23em white, 0 .29em #aabbdb;
+}
+.diary-entry {position: relative; display: flex; align-items: center; height: 2.45em; border-bottom: 1px solid #ccd2e1}
+.diary-entry span:first-child {font-size: .66em; font-weight: 630; letter-spacing: .035em; width: 26%; font-variant-numeric: tabular-nums}
+.diary-entry span + span {font: 500 1.31em/1 Caveat, cursive; transform: rotate(-2deg)}
+.diary-entry:nth-child(2) span + span {color: #293dc4; transform: rotate(1deg)}
+.diary-entry:nth-child(3) span + span {transform: rotate(-4deg) translateX(.2em)}
+.diary-entry:nth-child(5) span + span {transform: rotate(2deg)}
+.diary-entry svg {position: absolute; width: 24%; left: -5.2%; stroke: #3348fa; stroke-width: 3; stroke-linecap: round}
+.notification-stack {position: absolute; display: grid; bottom: 5%; left: 0; pointer-events: none; z-index: 1}
+.notification {
+  grid-area: 1 / 1; display: flex; align-items: center; gap: .85em;
+  font-size: clamp(.81rem,2.85cqw,1.07rem); line-height: 1.35;
+  padding: 1em 1.45em 1em 1.12em; border-radius: .75em; background: white;
+  box-shadow: 0 .75em 2.6em #0c185f26, 0 .19em .6em #13207713;
+}
+.notification:not(:first-child) {opacity: 0}
+.notification svg {color: var(--blue); width: 2.28em; height: auto}
+.notification strong {letter-spacing: -.025em; font-weight: 700}
+.notification small {font-size: .85em; display: block; color: #485272; margin-top: .18em}
+.platforms {border-block: 1px solid var(--line)}
+.platform-row, .platform-slider, .platform-slider ul, .platform-slider li {display: flex; align-items: center}
+.platform-row {gap: 2%; padding-block: clamp(1.25rem,2.25vw,2.6rem)}
+.platform-row p {flex: none; font-size: .97rem; font-weight: 550; letter-spacing: -.015em; border-right: 1px solid #cbd2ee; padding: .3rem 3% .3rem 0}
+.platform-slider {flex: 1; min-width: 0; overflow: hidden}
+.platform-slider ul {flex: none; min-width: 100%; justify-content: space-around; color: #4b526c}
+.platform-row li {font-size: clamp(1.1rem, 1.78vw, 1.68rem); font-weight: 700; line-height: 1.4; gap: .28em; letter-spacing: -.045em}
+.platform-row li svg {width: 1.12em; height: 1.12em}
+.platform-row .google {font-weight: 620; letter-spacing: -.055em}
+.platform-row .instagram {font-weight: 640}
+.platform-row .facebook {letter-spacing: -.06em; font-weight: 800}
+.motion-control {position: relative; display: grid; place-items: center; width: 44px; height: 44px; color: var(--body)}
+.motion-control::before {content: ""; position: absolute; inset: 4px; border: 1px solid var(--line); border-radius: 50%}
+.motion-control input {position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer}
+.motion-control:has(:focus-visible)::before {outline: 3px solid var(--blue); outline-offset: 2px}
+.motion-control:hover {color: var(--blue)}
+.motion-control:hover::before {border-color: currentColor}
+.motion-control input:checked + svg, .motion-control input:not(:checked) ~ svg:last-child {display: none}
+
+/* Each card gets a 3.6s turn. The outgoing card recedes behind the next one. */
+@keyframes notify {
+  0% {opacity: 0; transform: translateY(22px) scale(.87); z-index: 1}
+  4% {opacity: 1; transform: translateY(-3px) scale(1.02)}
+  6%, 29% {opacity: 1; transform: none; z-index: 1}
+  34% {opacity: .45; transform: translateY(-54%) scale(.9); z-index: 0}
+  39%, 100% {opacity: 0; transform: translateY(-84%) scale(.82); z-index: 0}
+}
+@keyframes slide-platforms {to {transform: translateX(-100%)}}
+@media (prefers-reduced-motion: no-preference) {
+  .notification {animation: notify 10.8s ease-out .15s infinite backwards}
+  .notification:nth-child(2) {animation-delay: 3.75s}
+  .notification:nth-child(3) {animation-delay: 7.35s}
+  .platform-slider ul {width: max-content; animation: slide-platforms 24s linear infinite}
+  .platform-slider li {padding-inline: clamp(1.45rem, 2.3vw, 2.5rem)}
+  main:has(.motion-control input:checked) :is(.notification, .platform-slider ul) {animation-play-state: paused}
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-control, .platform-slider ul[aria-hidden] {display: none}
+  .platform-slider ul {width: 100%; flex-wrap: wrap; gap: 1rem}
+}
+
+.section-title {align-items: end; margin-bottom: 2.4rem}
+.overview, .feature {display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center}
+.overview .text-link, .feature .text-link {margin-top: 1.3rem}
+.service-summary {background: var(--deep); color: white}
+.service-summary .eyebrow {color: #bac6ff}
+.service-summary .text-link {color: white}
+.service-summary h2 {max-width: 13ch}
+.service {display: block; padding-block: 1.4rem; border-top: 1px solid #ffffff40}
+.service:last-child {border-bottom: 1px solid #ffffff40}
+.service h3 {display: flex; align-items: center; justify-content: space-between; transition: color .2s}
+.service-summary .service:hover h3 {color: #b6c2ff}
+.service p {margin-top: .5rem; color: #dce3ff}
+.proof .case-preview {grid-area: auto; aspect-ratio: 1.48}
+.proof .case-desktop {top: 8%; width: 81%}
+.proof .case-phone {bottom: 6%; width: 22%}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero .lead {margin-block: 1.1rem 1.3rem}
+  .hero .actions {gap: 1rem}
+  .hero .button, .hero .demo-link {font-size: .94rem; gap: .5rem}
+  .hero .button {padding-inline: 1.15rem; min-height: 50px}
+  .notification-stack {bottom: -4%}
+  .platform-row p {font-size: .85rem; padding-right: 3%}
+}
+@media (max-width: 900px) {
+  .platform-row p {display: none}
+  .hero-price {font-size: .82rem}
+}
+@media (max-width: 760px) {
+  .hero-wrap {grid-template-columns: minmax(0,1fr); padding-block: clamp(2.6rem,7vw,3.5rem) 2rem; gap: 2.4rem}
+  .hero .eyebrow {margin-bottom: 1rem}
+  .hero h1 {font-size: min(11.3vw,4.7rem)}
+  .hero .lead {font-size: clamp(1rem,3.8vw,1.125rem); max-width: 30em; margin-block: 1.15rem 1.4rem}
+  .hero .actions {gap: 1.25rem}
+  .hero .button, .hero .demo-link {font-size: clamp(.9rem,3.45vw,1rem); gap: .45rem}
+  .hero .button {padding-inline: 1.1rem}
+  .hero-price {margin-top: 1rem; font-size: clamp(.75rem, 3.27vw, .9rem)}
+  .diary-scene {width: min(100%, 420px); justify-self: center}
+  .notification-stack {bottom: 1%; left: 1%}
+  .platform-slider ul {animation-duration: 17s}
+  .platform-row li {font-size: 1rem}
+  .overview, .feature {grid-template-columns: minmax(0, 1fr); gap: 2rem}
+  .section-title {align-items: flex-start; gap: .5rem; margin-bottom: 1.25rem}
+  .overview .text-link, .feature .text-link {margin-top: .6rem}
+}
+@media (max-width: 370px) {
+  .hero .button {padding-inline: .78rem}
+  .hero .actions {gap: .8rem}
+  .notification {font-size: .76rem}
+}

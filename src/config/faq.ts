@@ -2,45 +2,33 @@ import type { FAQItem } from "@/types";
 
 export const pricingFaqs: FAQItem[] = [
   {
-    id: "faq-phone",
-    question: "Do I need to change my clinic's phone number?",
-    answer:
-      "No. We work with your existing WhatsApp number. The WhatsApp automation links to your current number, so patients continue messaging the same contact they already have.",
+    id: "faq-audit",
+    question: "What’s included in the free clinic audit?",
+    answer: "For a limited time, we’ll review your Google listing, social profiles and booking process for free. You’ll get a written report with fixes in priority order. No subscription is required.",
   },
   {
     id: "faq-website",
-    question: "What if I already have a website?",
-    answer:
-      "We can either replace it with a new one built for patient conversion, or integrate our booking widget and SEO work into your existing site. During the free audit we'll recommend whichever makes more sense for your clinic.",
+    question: "Can I keep my existing website?",
+    answer: "Yes. We can review the booking links, mobile layout and search visibility of your current website and discuss which changes are worth making.",
   },
   {
-    id: "faq-data",
-    question: "Is my patients' data safe?",
-    answer:
-      "Yes. All patient communication runs through WhatsApp's own infrastructure with encryption in transit and at rest. We never store patient records on our own systems — everything lives in tools you control.",
+    id: "faq-phone",
+    question: "Do patients need to install an app?",
+    answer: "Patients can use WhatsApp for booking conversations and reminders. We’ll check your current number and setup with your team before connecting automation.",
   },
   {
-    id: "faq-app",
-    question: "Will my patients need to download an app?",
-    answer:
-      "Patients don't need to download anything — they book and get reminders through WhatsApp, which they already use. Daily appointment notifications keep your clinic staff on top of the schedule without any extra apps.",
-  },
-  {
-    id: "faq-audit",
-    question: "What's included in the Quick Audit?",
-    answer:
-      "We review your Google Business Profile, social media presence, and current booking process, then send you a written report with prioritized recommendations. It's a one-time PKR 1,000 review — no ongoing commitment. Many clinics use it to decide whether the full Growth Package makes sense for them.",
+    id: "faq-budget",
+    question: "How much should I budget for ads?",
+    answer: "First choose a treatment and decide how many extra visits the clinic can handle. Ask us for a written breakdown of the campaign budget, production, platform fees and what the package covers before you commit.",
   },
   {
     id: "faq-billing",
-    question: "How does the billing work?",
-    answer:
-      "PKR 24,999 per month billed monthly. Save 5% when you pay semi-annually (6 months at a time), or 10% when you pay yearly. No hidden setup fees — the free audit covers the initial review of your clinic's setup.",
+    question: "How does billing work?",
+    answer: "Essential is PKR 14,999, Growth is PKR 34,999 and Premium is PKR 69,999 per month. Standard plans cost 5% less when you pay for six months upfront or 10% less for a year.",
   },
   {
     id: "faq-cancel",
-    question: "Can I cancel anytime?",
-    answer:
-      "Yes. There are no long-term contracts beyond the billing period you choose. If you're on a monthly plan, you can cancel with 7 days' notice. For semi-annual and yearly plans, you're committed for that period — but we're confident you'll see the value well before then.",
+    question: "Can I cancel my plan?",
+    answer: "You can cancel a monthly plan with seven days’ notice. Six-month and yearly plans run for the full billing period you choose.",
   },
 ];

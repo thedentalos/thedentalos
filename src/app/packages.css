@@ -1,0 +1,85 @@
+.packages {padding-bottom: var(--space)}
+.packages:has(.section-title) {padding-top: var(--space)}
+.billing-row {display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem 1.5rem; margin-bottom: 1.6rem}
+.billing {display: flex; padding: .25rem; background: #edf0ff; border-radius: .6rem; gap: .2rem; max-width: 100%; min-width: 0}
+.billing label {display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .4rem; padding: .48rem 1rem; min-height: 44px; border-radius: .4rem; font-size: .92rem; font-weight: 650; cursor: pointer}
+.billing label:has(:checked) {background: white; box-shadow: 0 1px 5px #132d361a}
+.billing label:has(:focus-visible) {outline: 3px solid var(--blue)}
+.billing small {font-size: .8rem; color: #263bcf}
+.plans {display: grid; gap: 1.15rem; grid-template-columns: repeat(3,minmax(0,1fr))}
+.plan {
+  background: white; border: 1px solid #cbd1e6; padding: clamp(1.15rem, 2vw, 2rem); border-radius: .85rem;
+  display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 1rem;
+}
+.plan h3 {font-size: clamp(1.5rem, 2vw, 2rem); letter-spacing: -.045em}
+.plan-note {font-size: .98rem; line-height: 1.5}
+.plan ul {border-top: 1px solid var(--line); padding-top: 1.25rem; color: var(--body); font-size: .95rem}
+.plan li {padding-left: 1.15em; position: relative; line-height: 1.45}
+.plan li::before {content: "–"; position: absolute; left: 0}
+.plan li + li {margin-top: .68rem}
+.plan .button {background: var(--ink); width: 100%; margin-block: 1.45rem .25rem; padding: .8rem .7rem; min-height: 50px}
+.plan.growth {background: var(--blue); border-color: var(--blue); color: white}
+.growth :is(p,ul) {color: white; border-color: #ffffff60}
+.growth .button {background: white; color: #253bd3}
+.growth .button:focus-visible {outline-color: white}
+.cost {font-size: clamp(.83rem, 1.12vw, 1rem); font-weight: 530; color: var(--ink)}
+.cost strong {font-size: clamp(1.95rem,2.72vw,2.8rem); line-height: 1.3; font-weight: 700; letter-spacing: -.065em}
+.terms {font-size: .89rem; margin-top: .3rem}
+.quotes .quote {display: none}
+.packages:has([value="monthly"]:checked) .monthly,
+.packages:has([value="semi-annual"]:checked) .semi-annual,
+.packages:has([value="yearly"]:checked) .yearly {display: block}
+@supports not selector(:has(*)) {
+  .billing {display: none}
+  .quotes .monthly {display: block}
+}
+.exclusions {font-size: .9rem; margin-top: 1.25rem}
+.intro-offer {display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 2rem; border-block: 1px solid var(--line); padding-block: 1.4rem}
+.intro-offer .text-link {flex-shrink: 0}
+.intro-offer p {max-width: 75ch}
+.intro-offer strong {color: var(--ink)}
+#plan-finder h2 {margin-block: .6rem 1.2rem}
+#plan-finder .eyebrow {padding-right: 2.25rem}
+#plan-finder [data-goal] {font-weight: 610; display: flex; width: 100%; padding: 1rem 0; gap: .5rem; align-items: center; justify-content: space-between; text-align: left; border-top: 1px solid var(--line)}
+#plan-finder [data-goal]:last-of-type {border-bottom: 1px solid var(--line); margin-bottom: 1rem}
+#plan-finder [data-goal]:hover {color: var(--blue)}
+#plan-finder .finder-price {font-size: 1.28rem; font-weight: 670; margin-block: 1.2rem; color: var(--ink)}
+.finder-links {display: flex; gap: 1rem; margin-top: .85rem; align-items: center; justify-content: space-between; flex-wrap: wrap}
+.finder-links button {text-decoration: underline; text-underline-offset: .2rem; padding-block: .7rem}
+.extras {grid-template-columns: .8fr 1.2fr; align-items: start; border-top: 1px solid var(--line)}
+.extras p {margin-top: 1rem; max-width: 38ch}
+.extras li {border-bottom: 1px solid var(--line)}
+.extras li a {display: flex; align-items: baseline; justify-content: space-between; gap: .25rem .8rem; flex-wrap: wrap; padding-block: 1rem; font-weight: 560}
+.extras li a:hover span {color: var(--blue)}
+.extras strong {font-weight: 570; color: #273ec3; font-size: .94rem}
+@media (max-width: 960px) {
+  .plans {gap: .75rem}
+  .plan {padding: 1.1rem}
+  .plan-note, .plan ul {font-size: .91rem}
+  .plan .button {font-size: .91rem}
+  .cost strong {font-size: 1.85rem}
+}
+@media (max-width: 800px) {
+  .plans, .extras {grid-template-columns: minmax(0,1fr); gap: 1.5rem}
+  .plan {display: block; grid-row: auto; padding: 1.45rem}
+  .plan-note {margin-block: .6rem 1rem; max-width: 43ch}
+  .plan-note, .plan ul {font-size: .99rem}
+  .plan .button {margin-bottom: 1.4rem; font-size: 1rem}
+  .cost strong {font-size: 2.2rem}
+  .intro-offer {align-items: flex-start; flex-direction: column}
+  .billing-row {margin-bottom: .8rem}
+}
+@media (max-width: 560px) {
+  .billing {width: 100%}
+  .billing label {flex-direction: column; flex: 1; line-height: 1.35; font-size: .84rem; padding: .45rem .22rem}
+  .billing small {font-size: .75rem}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quote {animation: quote-in .24s ease-out}
+  @keyframes quote-in {from {transform: translateY(4px)}}
+  .questions details[open] p {animation: rise .26s ease-out}
+  .diary {animation: open-book .62s cubic-bezier(.16,.86,.36,1)}
+  .diary-entry path {stroke-dasharray: 360; animation: mark-slot .64s .25s both ease-out}
+  @keyframes open-book {from {transform: translateY(15px) rotate(2deg)}}
+  @keyframes mark-slot {from {stroke-dashoffset: 360} to {stroke-dashoffset: 0}}
+}
