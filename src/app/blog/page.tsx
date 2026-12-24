@@ -1,12 +1,14 @@
+export const revalidate = 300;
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Intro, Invitation, JsonLd } from "@/components/site/Common";
-import { blogPosts } from "@/config/blog-posts";
+import { allPosts } from "@/config/journal";
 import { blogIndexMetadata, breadcrumbSchema } from "@/config/seo";
 
 export const metadata = blogIndexMetadata;
 
-export default function BlogIndexPage() {
+export default async function BlogIndexPage() {
+  const blogPosts = await allPosts();
   return (
     <>
       <JsonLd

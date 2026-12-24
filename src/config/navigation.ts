@@ -7,6 +7,7 @@ export const navLinks: NavLink[] = [
   { label: "How it works", href: "/how-it-works" },
   { label: "Pricing", href: "/pricing" },
   ...(caseStudies.length ? [{ label: "Case studies", href: "/results" }] : []),
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
 ];
 

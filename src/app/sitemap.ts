@@ -1,10 +1,12 @@
+export const revalidate = 300;
 import type { MetadataRoute } from "next";
-import { blogPosts } from "@/config/blog-posts";
+import { allPosts } from "@/config/journal";
 import { caseStudies } from "@/config/case-studies";
 import { serviceLocations } from "@/config/locations";
 import { siteConfig } from "@/config/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const blogPosts = await allPosts();
   const staticPaths = [
     "/",
     "/services",

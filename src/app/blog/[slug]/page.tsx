@@ -1,19 +1,21 @@
+export const revalidate = 300;
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Invitation, JsonLd } from "@/components/site/Common";
-import { blogPosts } from "@/config/blog-posts";
+import { allPosts } from "@/config/journal";
 import { articleSchema, breadcrumbSchema, pageMeta } from "@/config/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const blogPosts = await allPosts();
   return blogPosts.map(({ slug }) => ({ slug }));
 }
 
 async function getPost({ params }: Props) {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = (await allPosts()).find((p) => p.slug === slug);
   if (!post) notFound();
   return post;
 }
@@ -50,7 +52,7 @@ export default async function BlogPostPage(props: Props) {
           {post.body}
           <h2>Next steps for your clinic</h2>
           <p>
-            See <Link href="/pricing">the free audit and monthly plans</Link> or{" "}
+            Explore <Link href="/services">DentalOS services</Link> and <Link href="/results">clinic case studies</Link>. See <Link href="/pricing">the free audit and monthly plans</Link> or{" "}
             <Link href="/contact">talk to our team</Link> about the part of your booking process you’d
             like to change.
           </p>
